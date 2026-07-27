@@ -6,7 +6,7 @@
 ![HTML](https://img.shields.io/badge/HTML-100%25-e34f26?style=for-the-badge&logo=html5&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Disponible-22c55e?style=for-the-badge)
 
-### 🌐 [Ver Portafolio en Vivo](https://joshua-lp.github.io/PRECENTACION/)
+### 🌐 [Ver Portafolio en Vivo](https://joshua-builds.github.io/PRECENTACION/)
 
 </div>
 
