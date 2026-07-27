@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es" style="background-color:#030712">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Joshua López  AI Automation Engineer</title>
+    <meta name="description" content="Portafolio de Joshua López. AI Automation Engineer  Machine Learning  Sistemas Empresariales."/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["Inter","sans-serif"], mono: ["Fira Code","monospace"] },
+                    backgroundImage: { "gradient-radial": "radial-gradient(var(--tw-gradient-stops))" }
+                }
+            }
+        }
+    </script>
+    <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #030712; }
+    ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    .gradient-text { background: linear-gradient(135deg,#38bdf8,#2563eb,#7c3aed,#38bdf8); background-size:300% 300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:grad-shift 5s ease infinite; }
+    @keyframes grad-shift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .glitch { position:relative; display:inline-block; }
+    .glitch::before,.glitch::after { content:attr(data-text); position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; pointer-events:none; }
+    .glitch:hover::before { opacity:.7; color:#38bdf8; animation:g1 .25s steps(2,end) infinite; clip-path:polygon(0 0,100% 0,100% 45%,0 45%); }
+    .glitch:hover::after  { opacity:.7; color:#f472b6; animation:g2 .25s steps(2,end) infinite; clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%); }
+    @keyframes g1 { 0%,100%{transform:translate(-2px,-2px)} 50%{transform:translate(2px,2px)} }
+    @keyframes g2 { 0%,100%{transform:translate(2px,2px)} 50%{transform:translate(-2px,-2px)} }
+    .glow-pulse { animation:glow 3s ease-in-out infinite; }
+    @keyframes glow { 0%,100%{text-shadow:0 0 20px rgba(56,189,248,.3),0 0 40px rgba(56,189,248,.1)} 50%{text-shadow:0 0 40px rgba(56,189,248,.6),0 0 80px rgba(56,189,248,.3)} }
+    .glass { background:rgba(255,255,255,.05); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.1); }
+    .btn-primary { display:inline-flex; align-items:center; font-weight:600; border-radius:.75rem; overflow:hidden; position:relative; background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff; transition:all .3s; box-shadow:0 0 20px rgba(56,189,248,.3); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 0 40px rgba(56,189,248,.5); }
+    .btn-primary::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.2),transparent); opacity:0; transition:opacity .3s; }
+    .btn-primary:hover::before { opacity:1; }
+    .btn-sec { display:inline-flex; align-items:center; gap:.5rem; font-weight:600; border-radius:.75rem; border:1px solid rgba(255,255,255,.15); color:#cbd5e1; background:rgba(255,255,255,.05); backdrop-filter:blur(10px); transition:all .3s; }
+    .btn-sec:hover { border-color:rgba(56,189,248,.5); color:#fff; background:rgba(56,189,248,.1); }
+    .nav-link { position:relative; padding:.5rem 1rem; color:#94a3b8; font-weight:500; border-radius:.5rem; transition:all .3s; text-decoration:none; }
+    .nav-link:hover { color:#fff; background:rgba(255,255,255,.05); }
+    .nav-link::after { content:""; position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:0; height:2px; background:linear-gradient(90deg,#38bdf8,#2563eb); border-radius:9999px; transition:width .3s; }
+    .nav-link:hover::after { width:60%; }
+    .fade { opacity:0; transition:opacity .8s ease,transform .8s ease; }
+    .fade.show { opacity:1; transform:none !important; }
+    .from-left { transform:translateX(-60px); }
+    .from-bottom { transform:translateY(40px); }
+    :root { --item-h:2.5rem; }
+    @media(min-width:768px){ :root{ --item-h:3.5rem; } }
+    .type-wrap { height:var(--item-h); overflow:hidden; }
+    .type-slider { transition:transform .5s cubic-bezier(.25,.1,.25,1); }
+    .type-item { height:var(--item-h); display:flex; align-items:center; }
+    .skill-tag { padding:.375rem .75rem; font-size:.75rem; font-weight:700; color:#cbd5e1; border:1px solid rgba(255,255,255,.1); border-radius:.5rem; background:rgba(255,255,255,.05); transition:all .3s; cursor:default; user-select:none; }
+    .skill-tag:hover { background:rgba(52,211,153,.1); border-color:rgba(52,211,153,.35); color:#34d399; box-shadow:0 0 15px rgba(52,211,153,.15); }
+    .tag-sm { padding:.25rem .625rem; font-size:.7rem; font-weight:600; color:#94a3b8; border:1px solid rgba(255,255,255,.08); border-radius:.375rem; background:rgba(255,255,255,.03); }
+    .proj-tag { padding:.375rem .875rem; font-size:.8rem; font-weight:500; color:#cbd5e1; border:1px solid rgba(255,255,255,.1); border-radius:9999px; transition:all .3s; }
+    .group:hover .proj-tag { border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.05); }
+    .card-sky{--card-glow:rgba(56,189,248,.25)} .card-violet{--card-glow:rgba(167,139,250,.25)} .card-emerald{--card-glow:rgba(52,211,153,.25)} .card-orange{--card-glow:rgba(251,146,60,.25)} .card-pink{--card-glow:rgba(244,114,182,.25)} .card-cyan{--card-glow:rgba(34,211,238,.25)}
+    .skill-card { transition:all .3s; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); }
+    .skill-card:hover { border-color:var(--card-glow); box-shadow:0 0 30px var(--card-glow); }
+    .section-line { width:6rem; height:.25rem; background:linear-gradient(90deg,#38bdf8,#2563eb); border-radius:9999px; }
+    .timeline { position:relative; padding-left:1rem; margin-left:1.25rem; }
+    .timeline::before { content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,rgba(56,189,248,.3),rgba(37,99,235,.3)); border-radius:9999px; transition:width .3s; }
+    .timeline:hover::before { width:4px; }
+    .icon-sky    { background:linear-gradient(135deg,#38bdf8,#2563eb); box-shadow:0 8px 20px rgba(56,189,248,.2); }
+    .icon-violet { background:linear-gradient(135deg,#a78bfa,#7c3aed); box-shadow:0 8px 20px rgba(167,139,250,.2); }
+    .icon-emerald{ background:linear-gradient(135deg,#34d399,#0d9488); box-shadow:0 8px 20px rgba(52,211,153,.2); }
+    .icon-orange { background:linear-gradient(135deg,#fb923c,#dc2626); box-shadow:0 8px 20px rgba(251,146,60,.2); }
+    .icon-pink   { background:linear-gradient(135deg,#f472b6,#be185d); box-shadow:0 8px 20px rgba(244,114,182,.2); }
+    .icon-cyan   { background:linear-gradient(135deg,#22d3ee,#2563eb); box-shadow:0 8px 20px rgba(34,211,238,.2); }
+    .svc-card { position:relative; padding:2rem; border-radius:1rem; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03); overflow:hidden; transition:all .4s; }
+    .svc-card::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%,var(--svc-glow,rgba(56,189,248,.06)),transparent 70%); opacity:0; transition:opacity .4s; }
+    .svc-card:hover { border-color:var(--svc-border,rgba(56,189,248,.3)); transform:translateY(-2px); }
+    .svc-card:hover::before { opacity:1; }
+    .svc-sky{--svc-glow:rgba(56,189,248,.08);--svc-border:rgba(56,189,248,.3)} .svc-violet{--svc-glow:rgba(167,139,250,.08);--svc-border:rgba(167,139,250,.3)} .svc-emerald{--svc-glow:rgba(52,211,153,.08);--svc-border:rgba(52,211,153,.3)} .svc-orange{--svc-glow:rgba(251,146,60,.08);--svc-border:rgba(251,146,60,.3)}
+    #mobile-menu { transition:opacity .3s ease; }
+    html, body, a, button { cursor:none !important; }
+    /* === DECORACIONES PROFESIONALES === */
+    body{background-image:radial-gradient(rgba(56,189,248,.06) 1px,transparent 1px);background-size:30px 30px;}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#38bdf8,#2563eb,#7c3aed,#f472b6);z-index:10000;width:0%;box-shadow:0 0 14px rgba(56,189,248,.6);transition:width .08s linear;}
+    .side-nav{position:fixed;right:1.4rem;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:.85rem;z-index:900;}
+    @media(min-width:1024px){.side-nav{display:flex;}}
+    .side-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:all .3s;position:relative;border:1px solid rgba(255,255,255,.1);}
+    .side-dot.active,.side-dot:hover{background:#38bdf8;box-shadow:0 0 12px rgba(56,189,248,.7);border-color:rgba(56,189,248,.5);transform:scale(1.4);}
+    .side-dot::after{content:attr(data-label);position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);font-size:.65rem;font-weight:600;color:#94a3b8;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;background:rgba(3,7,18,.92);padding:.22rem .65rem;border-radius:4px;border:1px solid rgba(255,255,255,.08);}
+    .side-dot:hover::after{opacity:1;}
+    @keyframes spin-orb1{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+    @keyframes spin-orb2{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+    .orb-wrap{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0;}
+    .orb-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px dashed;}
+    .orb-ring-1{width:120%;height:120%;border-color:rgba(56,189,248,.22);animation:spin-orb1 13s linear infinite;}
+    .orb-ring-2{width:148%;height:148%;border-color:rgba(124,58,237,.15);animation:spin-orb2 20s linear infinite;}
+    .orb-ring-3{width:175%;height:175%;border-color:rgba(56,189,248,.07);animation:spin-orb1 30s linear infinite;}
+    .orb-dot{position:absolute;border-radius:50%;top:0;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;}
+    .stat-card{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);border-radius:1.25rem;padding:1.5rem 1.75rem;position:relative;overflow:hidden;transition:all .4s;}
+    .stat-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(56,189,248,.08),transparent 70%);opacity:0;transition:opacity .4s;}
+    .stat-card:hover{border-color:rgba(56,189,248,.28);box-shadow:0 0 32px rgba(56,189,248,.09);transform:translateY(-3px);}
+    .stat-card:hover::before{opacity:1;}
+    .stat-num{font-size:2.75rem;font-weight:900;background:linear-gradient(135deg,#38bdf8,#2563eb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;font-family:'Fira Code',monospace;}
+    .sec-num{font-family:'Fira Code',monospace;font-size:.7rem;color:rgba(56,189,248,.55);font-weight:600;letter-spacing:.22em;display:block;margin-bottom:.35rem;}
+    .bc{position:relative;}
+    .bc::before,.bc::after{content:"";position:absolute;width:14px;height:14px;border-color:rgba(56,189,248,.3);border-style:solid;pointer-events:none;transition:all .35s;z-index:2;}
+    .bc::before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-radius:5px 0 0 0;}
+    .bc::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-radius:0 0 5px 0;}
+    .bc:hover::before,.bc:hover::after{width:22px;height:22px;border-color:rgba(56,189,248,.7);}
+    .skill-card{position:relative;}
+    .skill-card::before,.skill-card::after{content:"";position:absolute;width:12px;height:12px;border-style:solid;pointer-events:none;transition:all .35s;z-index:2;}
+    .skill-card::before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-color:rgba(56,189,248,.25);border-radius:4px 0 0 0;}
+    .skill-card::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-color:rgba(56,189,248,.25);border-radius:0 0 4px 0;}
+    .skill-card:hover::before,.skill-card:hover::after{width:20px;height:20px;border-color:rgba(56,189,248,.65);}
+    .h-deco{height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.25) 30%,rgba(124,58,237,.2) 70%,transparent);}
+    .tech-pill{position:absolute;padding:.32rem .85rem;border-radius:9999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:.68rem;font-weight:600;color:#94a3b8;backdrop-filter:blur(12px);pointer-events:none;white-space:nowrap;z-index:5;}
+    @keyframes pill-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    </style>
+</head>
+<body class="antialiased text-white" style="background-color:#030712;font-family:'Inter',sans-serif;">
+<div id="scroll-progress"></div>
+<nav class="side-nav" id="side-nav" aria-label="Navegacion lateral">
+    <div class="side-dot active" data-label="Inicio" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="side-dot" data-label="Acerca" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="side-dot" data-label="Habilidades" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="side-dot" data-label="Proyectos" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="side-dot" data-label="Experiencia" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})"></div>
+    <div class="side-dot" data-label="Servicios" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})"></div>
+</nav>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 transition-all duration-300">
+    <div id="nav-bg" class="absolute inset-0 bg-[#030712]/30 backdrop-blur-md border-b border-white/5 transition-opacity duration-300 opacity-0"></div>
+    <div class="relative max-w-7xl mx-auto flex items-center justify-between h-16">
+        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="group flex items-center font-bold text-xl text-white hover:opacity-80 transition-all duration-300">
+            Joshua<span class="text-sky-500 ml-1.5 group-hover:text-sky-400 transition-colors">López</span>
+        </button>
+        <div class="hidden md:flex items-center gap-2">
+            <a href="#about"      class="nav-link text-sm">Acerca</a>
+            <a href="#skills"     class="nav-link text-sm">Habilidades</a>
+            <a href="#projects"   class="nav-link text-sm">Proyectos</a>
+            <a href="#experience" class="nav-link text-sm">Experiencia</a>
+            <a href="#services"   class="nav-link text-sm">Servicios</a>
+        </div>
+        <button id="menu-btn" class="md:hidden p-2 text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/10" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </div>
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-[#030712]/98 backdrop-blur-2xl md:hidden opacity-0 pointer-events-none" style="top:0">
+        <button id="menu-close" class="absolute top-6 right-6 p-3 text-slate-300 hover:text-white rounded-lg hover:bg-white/10">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="flex flex-col items-center justify-center h-full gap-6 p-6">
+            <a href="#about"      class="m-link text-3xl font-bold text-slate-200 hover:text-sky-400 transition-all py-4 px-8 rounded-xl hover:bg-white/5">Acerca</a>
+            <a href="#skills"     class="m-link text-3xl font-bold text-slate-200 hover:text-sky-400 transition-all py-4 px-8 rounded-xl hover:bg-white/5">Habilidades</a>
+            <a href="#projects"   class="m-link text-3xl font-bold text-slate-200 hover:text-sky-400 transition-all py-4 px-8 rounded-xl hover:bg-white/5">Proyectos</a>
+            <a href="#experience" class="m-link text-3xl font-bold text-slate-200 hover:text-sky-400 transition-all py-4 px-8 rounded-xl hover:bg-white/5">Experiencia</a>
+            <a href="#services"   class="m-link text-3xl font-bold text-slate-200 hover:text-sky-400 transition-all py-4 px-8 rounded-xl hover:bg-white/5">Servicios</a>
+        </div>
+    </div>
+</nav>
+
+<main class="relative min-h-screen z-10">
+
+<!-- HERO -->
+<section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-24 pb-12 lg:pt-0 lg:pb-0">
+    <div class="absolute top-1/2 left-0 -translate-y-1/2 w-[300px] md:w-[800px] h-[300px] md:h-[800px] bg-gradient-radial from-blue-500/30 via-blue-500/10 to-transparent blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 left-1/4 w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-gradient-radial from-sky-400/20 via-transparent to-transparent blur-2xl pointer-events-none animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-0 w-[180px] md:w-[320px] h-[180px] md:h-[320px] bg-gradient-radial from-violet-500/12 via-transparent to-transparent blur-2xl pointer-events-none"></div>
+    <div class="hidden xl:block tech-pill" style="top:18%;right:2%;animation:pill-float 4.2s ease-in-out infinite;">&#129302; ML Engineer</div>
+    <div class="hidden xl:block tech-pill" style="top:36%;right:0.5%;animation:pill-float 5.8s 1.5s ease-in-out infinite;">&#9889; Automation</div>
+    <div class="hidden xl:block tech-pill" style="bottom:26%;right:3%;animation:pill-float 4.7s .8s ease-in-out infinite;">&#128013; Python</div>
+    <div class="hidden xl:block tech-pill" style="bottom:40%;right:1%;animation:pill-float 6.1s 2.3s ease-in-out infinite;">&#128202; Analytics</div>
+    <div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-16">
+            <div class="flex-1 max-w-2xl text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 md:px-5 md:py-2.5 rounded-full glass mb-4 md:mb-8 fade from-bottom">
+                    <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span></span>
+                    <span class="text-xs md:text-sm text-slate-300">Disponible para proyectos</span>
+                    <svg class="w-3 h-3 md:w-4 md:h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </div>
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black leading-tight mb-2 md:mb-4 fade from-bottom" style="transition-delay:.1s">
+                    <span class="block mb-1 md:mb-2"><span class="glitch glow-pulse" data-text="Hola, soy">Hola, soy</span></span>
+                    <span class="block"><span class="glitch gradient-text" data-text="Joshua">Joshua</span></span>
+                </h1>
+                <div class="type-wrap mb-4 md:mb-8 fade from-bottom" style="transition-delay:.2s">
+                    <div id="type-slider" class="type-slider">
+                        <div class="type-item justify-center lg:justify-start text-sm md:text-2xl lg:text-3xl font-semibold text-sky-400"><span class="mr-2">&lt;</span>AI Automation Engineer<span class="ml-2">/&gt;</span></div>
+                        <div class="type-item justify-center lg:justify-start text-sm md:text-2xl lg:text-3xl font-semibold text-sky-400"><span class="mr-2">&lt;</span>Machine Learning Engineer<span class="ml-2">/&gt;</span></div>
+                        <div class="type-item justify-center lg:justify-start text-sm md:text-2xl lg:text-3xl font-semibold text-sky-400"><span class="mr-2">&lt;</span>Desarrollador Full Stack<span class="ml-2">/&gt;</span></div>
+                    </div>
+                </div>
+                <p class="text-sm md:text-lg lg:text-xl text-slate-400 max-w-lg mx-auto lg:mx-0 mb-6 md:mb-10 leading-relaxed fade from-bottom" style="transition-delay:.3s">Combino Ciencia de Datos, Automatizacion Empresarial y Desarrollo de Software para construir sistemas que generan impacto real.</p>
+                <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 md:gap-5 mb-6 md:mb-8 fade from-bottom" style="transition-delay:.4s">
+                    <a href="#projects" class="btn-primary group w-full sm:w-auto justify-center py-3 px-6 md:py-3.5 md:px-8 text-sm md:text-base">
+                        <span class="relative z-10 flex items-center gap-2">Ver proyectos<svg class="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></span>
+                    </a>
+                    <a href="https://github.com/Joshua-LP" target="_blank" rel="noopener noreferrer" class="btn-sec w-full sm:w-auto justify-center py-3 px-6 md:py-3.5 md:px-8 text-sm md:text-base">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub
+                    </a>
+                </div>
+                <div class="flex items-center justify-center lg:justify-start gap-5 md:gap-6 fade from-bottom" style="transition-delay:.5s">
+                    <a href="https://github.com/Joshua-LP" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-all duration-300 hover:scale-110" aria-label="GitHub"><svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+                    <a href="https://www.linkedin.com/in/joshua-lp" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-all duration-300 hover:scale-110" aria-label="LinkedIn"><svg class="w-5 h-5 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                </div>
+            </div>
+            <div class="relative flex-shrink-0 fade from-bottom" style="transition-delay:.05s">
+                <div class="absolute inset-0 bg-gradient-to-br from-sky-400/40 via-blue-500/30 to-violet-500/40 rounded-3xl blur-2xl scale-110"></div>
+                <div class="orb-wrap">
+                    <div class="orb-ring orb-ring-1"><div class="orb-dot" style="background:#38bdf8;box-shadow:0 0 10px 2px rgba(56,189,248,.9);"></div></div>
+                    <div class="orb-ring orb-ring-2"><div class="orb-dot" style="background:#a78bfa;box-shadow:0 0 10px 2px rgba(167,139,250,.9);"></div></div>
+                    <div class="orb-ring orb-ring-3"></div>
+                </div>
+                <div class="relative p-1 rounded-3xl bg-gradient-to-br from-sky-400 via-blue-500 to-violet-600">
+                    <div class="relative w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-2xl overflow-hidden flex items-center justify-center" style="background:linear-gradient(135deg,#0a1628,#1e3a5f)">
+                        <span class="text-7xl select-none">&#128104;&#8205;&#128187;</span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#030712]/50 via-transparent to-transparent pointer-events-none"></div>
+                    </div>
+                </div>
+                <div class="hidden sm:block absolute -bottom-4 -right-4 w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-sky-400 to-blue-600 rounded-2xl blur-xl opacity-60 animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="py-10 md:py-16 px-6 relative z-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="h-deco mb-10 fade from-bottom"></div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <div class="stat-card bc fade from-bottom" style="transition-delay:.05s">
+                <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-2">Proyectos</p>
+                <p class="stat-num" data-target="4">0</p>
+                <p class="text-slate-300 text-sm mt-2 font-medium">En produccion</p>
+            </div>
+            <div class="stat-card bc fade from-bottom" style="transition-delay:.1s">
+                <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-2">Empresas</p>
+                <p class="stat-num" data-target="3">0</p>
+                <p class="text-slate-300 text-sm mt-2 font-medium">Clientes reales</p>
+            </div>
+            <div class="stat-card bc fade from-bottom" style="transition-delay:.15s">
+                <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-2">Bots activos</p>
+                <p class="stat-num" data-target="3">0</p>
+                <p class="text-slate-300 text-sm mt-2 font-medium">Sistemas 24/7</p>
+            </div>
+            <div class="stat-card bc fade from-bottom" style="transition-delay:.2s">
+                <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-2">Tecnologias</p>
+                <p class="stat-num" data-target="12">0</p>
+                <p class="text-slate-300 text-sm mt-2 font-medium">Stack dominado</p>
+            </div>
+        </div>
+        <div class="h-deco mt-10 fade from-bottom" style="transition-delay:.15s"></div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="min-h-screen flex items-center py-16 lg:py-20 px-6">
+    <div class="max-w-7xl mx-auto w-full">
+        <div class="mb-10">
+            <span class="sec-num fade from-bottom">01 &#8212; ABOUT</span>
+            <h2 class="text-4xl md:text-6xl font-bold mb-4 fade from-left">Acerca de <span class="gradient-text">Mi</span></h2>
+            <div class="section-line fade from-bottom" style="transition-delay:.2s"></div>
+        </div>
+        <div class="w-full space-y-8">
+            <div class="fade from-bottom" style="transition-delay:.1s">
+                <h3 class="text-3xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-sky-400 to-blue-600 bg-clip-text text-transparent">Joshua Lopez</h3>
+                <p class="text-slate-400 text-sm md:text-lg leading-relaxed max-w-3xl">AI Automation Engineer con experiencia real en sistemas empresariales, bots comerciales y machine learning aplicado. Combino ciencia de datos, desarrollo de software y automatizacion para construir soluciones con impacto directo en procesos de negocio.</p>
+            </div>
+            <div class="hidden lg:block h-px bg-gradient-to-r from-white/10 via-white/5 to-transparent"></div>
+            <div class="fade from-bottom" style="transition-delay:.25s">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl icon-sky flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                    </div>
+                    <h4 class="text-xl md:text-2xl font-bold text-white">Educacion</h4>
+                </div>
+                <div class="timeline">
+                    <p class="text-white font-bold text-lg md:text-xl mb-1">Ingenieria de Software / IA</p>
+                    <p class="text-sky-400 font-medium">Universidad San Ignacio de Loyola (USIL)</p>
+                    <p class="text-slate-500 text-xs mt-2 font-mono tracking-wide">En curso</p>
+                </div>
+            </div>
+            <div class="fade from-bottom" style="transition-delay:.45s">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl icon-emerald flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-white">Stack Principal</h4>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-tag">#Python</span><span class="skill-tag">#MachineLearning</span><span class="skill-tag">#JavaScript</span><span class="skill-tag">#TypeScript</span><span class="skill-tag">#Node.js</span><span class="skill-tag">#AWS</span><span class="skill-tag">#Automatizacion</span><span class="skill-tag">#Bots</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-16 md:py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-12 md:mb-16">
+            <span class="sec-num fade from-bottom">02 &#8212; SKILLS</span>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 fade from-left">Mis <span class="gradient-text">Habilidades</span></h2>
+            <div class="section-line fade from-bottom" style="transition-delay:.2s"></div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="skill-card card-emerald rounded-2xl p-6 fade from-bottom" style="transition-delay:.1s">
+                <div class="w-12 h-12 rounded-xl icon-emerald flex items-center justify-center mb-4"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+                <h3 class="text-xl font-bold mb-3 text-white">IA &amp; Machine Learning</h3>
+                <div class="flex flex-wrap gap-2"><span class="tag-sm">Scikit-learn</span><span class="tag-sm">Pandas</span><span class="tag-sm">NumPy</span><span class="tag-sm">Jupyter</span><span class="tag-sm">Modelos predictivos</span></div>
+            </div>
+            <div class="skill-card card-orange rounded-2xl p-6 fade from-bottom" style="transition-delay:.15s">
+                <div class="w-12 h-12 rounded-xl icon-orange flex items-center justify-center mb-4"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+                <h3 class="text-xl font-bold mb-3 text-white">Automatizacion</h3>
+                <div class="flex flex-wrap gap-2"><span class="tag-sm">Bots WhatsApp</span><span class="tag-sm">Lead Distribution</span><span class="tag-sm">Google Sheets API</span><span class="tag-sm">Webhooks</span><span class="tag-sm">Node.js</span></div>
+            </div>
+            <div class="skill-card card-violet rounded-2xl p-6 fade from-bottom" style="transition-delay:.2s">
+                <div class="w-12 h-12 rounded-xl icon-violet flex items-center justify-center mb-4"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg></div>
+                <h3 class="text-xl font-bold mb-3 text-white">Backend &amp; Sistemas</h3>
+                <div class="flex flex-wrap gap-2"><span class="tag-sm">Python</span><span class="tag-sm">TypeScript</span><span class="tag-sm">REST APIs</span><span class="tag-sm">PostgreSQL</span><span class="tag-sm">Servidores</span></div>
+            </div>
+            <div class="skill-card card-sky rounded-2xl p-6 fade from-bottom" style="transition-delay:.25s">
+                <div class="w-12 h-12 rounded-xl icon-sky flex items-center justify-center mb-4"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg></div>
+                <h3 class="text-xl font-bold mb-3 text-white">Frontend</h3>
+                <div class="flex flex-wrap gap-2"><span class="tag-sm">JavaScript</span><span class="tag-sm">HTML/CSS</span><span class="tag-sm">Tailwind CSS</span><span class="tag-sm">UI/UX</span><span class="tag-sm">Three.js</span></div>
+            </div>
+            <div class="skill-card card-orange rounded-2xl p-6 fade from-bottom" style="transition-delay:.3s">
+                <div class="w-12 h-12 rounded-xl icon-orange flex items-center justify-center mb-4"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg></div>
+                <h3 class="text-xl font-bold mb-3 text-white">Ciencia de Datos</h3>
+                <div class="flex flex-wrap gap-2"><span class="tag-sm">EDA</span><span class="tag-sm">Feature Engineering</span><span class="tag-sm">Matplotlib</span><span class="tag-sm">SQL</span><span class="tag-sm">Fraude crediticio</span></div>
+            </div>
+            <div class="skill-card card-cyan rounded-2xl p-6 fade from-bottom" style="transition-delay:.35s">
+                <div class="w-12 h-12 rounded-xl icon-cyan flex items-center justify-center mb-4"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg></div>
+                <h3 class="text-xl font-bold mb-3 text-white">Cloud &amp; DevOps</h3>
+                <div class="flex flex-wrap gap-2"><span class="tag-sm">AWS</span><span class="tag-sm">Git</span><span class="tag-sm">Linux</span><span class="tag-sm">PowerShell</span><span class="tag-sm">Bash</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-16 md:py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-12 md:mb-24">
+            <span class="sec-num fade from-bottom">03 &#8212; PROJECTS</span>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 fade from-left">Mis <span class="gradient-text">Proyectos</span></h2>
+            <div class="section-line fade from-bottom" style="transition-delay:.2s"></div>
+        </div>
+        <div class="space-y-20 md:space-y-36">
+            <!-- Project 1 -->
+            <div class="fade from-bottom">
+                <a href="https://github.com/Joshua-LP/Bot---Reparticion-de-leads-a-Vendedores" target="_blank" rel="noopener noreferrer" class="group block">
+                    <div class="flex flex-col lg:flex-row gap-8 lg:gap-20 items-center">
+                        <div class="relative w-full lg:w-3/5 group-hover:scale-[1.02] transition-transform duration-500">
+                            <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 group-hover:border-white/20 transition-colors duration-500 shadow-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#0f172a,#1e3a5f)">
+                                <!-- Mockup: Bot WhatsApp -->
+                                <div class="absolute inset-0 p-4 flex flex-col" style="background:linear-gradient(135deg,#071828,#0f2d4a)">
+                                    <div class="flex items-center gap-2 pb-2 mb-3" style="border-bottom:1px solid rgba(56,189,248,.15)">
+                                        <div class="w-7 h-7 rounded-full flex items-center justify-center text-sm" style="background:linear-gradient(135deg,#38bdf8,#2563eb)">🤖</div>
+                                        <div>
+                                            <p class="text-xs text-white font-semibold leading-none">LeadsBot</p>
+                                            <p class="text-[10px] text-sky-400">● En linea</p>
+                                        </div>
+                                        <div class="ml-auto"><span class="text-[10px] font-mono text-slate-500">Node.js</span></div>
+                                    </div>
+                                    <div class="flex-1 space-y-2 overflow-hidden">
+                                        <div class="flex justify-end"><div class="text-white text-xs px-2.5 py-1.5 rounded-xl rounded-tr-sm" style="background:rgba(37,99,235,.6);max-width:72%">📋 Nuevo lead: Ana García<br/><span class="text-[10px] text-sky-200">lima@empresa.com</span></div></div>
+                                        <div class="flex"><div class="text-slate-200 text-xs px-2.5 py-1.5 rounded-xl rounded-tl-sm" style="background:rgba(255,255,255,.08);max-width:72%">✅ Asignado → Vendedor #2<br/><span class="text-[10px] text-emerald-400">Sheets actualizado</span></div></div>
+                                        <div class="flex justify-end"><div class="text-white text-xs px-2.5 py-1.5 rounded-xl rounded-tr-sm" style="background:rgba(37,99,235,.6);max-width:72%">📋 Lead: Carlos Ruiz</div></div>
+                                        <div class="flex"><div class="text-slate-200 text-xs px-2.5 py-1.5 rounded-xl rounded-tl-sm" style="background:rgba(255,255,255,.08);max-width:72%">✅ WhatsApp enviado ✓</div></div>
+                                        <div class="flex"><div class="text-xs px-2.5 py-1.5 rounded-xl" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);color:#34d399;max-width:88%">📊 Hoy: 24 leads distribuidos · 3 vendedores</div></div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2" style="border-top:1px solid rgba(255,255,255,.07)">
+                                        <div class="rounded-lg p-1.5 text-center" style="background:rgba(255,255,255,.04)"><p class="text-xs font-bold" style="color:#38bdf8">24</p><p class="text-[9px] text-slate-500">Leads/día</p></div>
+                                        <div class="rounded-lg p-1.5 text-center" style="background:rgba(255,255,255,.04)"><p class="text-xs font-bold" style="color:#34d399">100%</p><p class="text-[9px] text-slate-500">Uptime</p></div>
+                                        <div class="rounded-lg p-1.5 text-center" style="background:rgba(255,255,255,.04)"><p class="text-xs font-bold" style="color:#a78bfa">&lt;3s</p><p class="text-[9px] text-slate-500">Resp.</p></div>
+                                    </div>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-r from-[#030712]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                            </div>
+                            <div class="absolute -inset-4 bg-gradient-to-r from-sky-400 to-blue-600 opacity-0 group-hover:opacity-20 blur-2xl -z-10 transition-opacity duration-500 rounded-3xl"></div>
+                        </div>
+                        <div class="w-full lg:w-2/5 lg:pl-4">
+                            <h3 class="text-2xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-sky-400 to-blue-600 bg-clip-text text-transparent">Distribution Bot de Leads</h3>
+                            <div class="w-12 h-1 bg-gradient-to-r from-sky-400 to-blue-600 rounded-full mb-6 transition-all duration-500 group-hover:w-20"></div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-6">Sistema que captura prospectos desde formularios web y los asigna automaticamente a vendedores. Integracion con Google Sheets y WhatsApp para contacto inmediato.</p>
+                            <div class="flex flex-wrap gap-2 md:gap-3 mb-8"><span class="proj-tag">JavaScript</span><span class="proj-tag">Node.js</span><span class="proj-tag">Google Sheets API</span><span class="proj-tag">WhatsApp</span></div>
+                            <div class="inline-flex items-center gap-3 text-lg font-medium bg-gradient-to-r from-sky-400 to-blue-600 bg-clip-text text-transparent"><span>Ver en GitHub</span><svg class="w-5 h-5 text-slate-400 group-hover:translate-x-2 group-hover:text-white transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div>
+                        </div>
+                    </div>
+                </a>
+                <div class="mt-20 md:mt-36 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            </div>
+            <!-- Project 2 -->
+            <div class="fade from-bottom">
+                <a href="https://github.com/Joshua-LP/Servidor-lima-international-school-of-tomorrow" target="_blank" rel="noopener noreferrer" class="group block">
+                    <div class="flex flex-col lg:flex-row-reverse gap-8 lg:gap-20 items-center">
+                        <div class="relative w-full lg:w-3/5 group-hover:scale-[1.02] transition-transform duration-500">
+                            <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 group-hover:border-white/20 transition-colors duration-500 shadow-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#1a0533,#3b0764)">
+                                <!-- Mockup: Terminal TypeScript -->
+                                <div class="absolute inset-0 p-4" style="background:linear-gradient(135deg,#120228,#260850);font-family:'Fira Code',monospace">
+                                    <div class="flex items-center gap-1.5 mb-3 pb-2" style="border-bottom:1px solid rgba(167,139,250,.15)">
+                                        <div class="w-2.5 h-2.5 rounded-full" style="background:#ef4444"></div>
+                                        <div class="w-2.5 h-2.5 rounded-full" style="background:#f59e0b"></div>
+                                        <div class="w-2.5 h-2.5 rounded-full" style="background:#22c55e"></div>
+                                        <span class="ml-2 text-[10px] text-slate-400">server.ts — Colegio Lisoft</span>
+                                        <span class="ml-auto text-[10px] text-violet-400">TypeScript</span>
+                                    </div>
+                                    <div class="text-[11px] space-y-0.5 mb-3">
+                                        <p><span style="color:#c084fc">import</span> <span style="color:#7dd3fc">{ Server, DB }</span> <span style="color:#c084fc">from</span> <span style="color:#86efac">'./core'</span><span style="color:#e2e8f0">;</span></p>
+                                        <p class="" style="color:#64748b">// Control de asistencia docentes</p>
+                                        <p><span style="color:#7dd3fc">const</span> <span style="color:#e2e8f0">app</span> <span style="color:#c084fc">=</span> <span style="color:#fbbf24">new</span> <span style="color:#7dd3fc">Server</span><span style="color:#e2e8f0">(</span><span style="color:#86efac">3000</span><span style="color:#e2e8f0">);</span></p>
+                                        <p><span style="color:#7dd3fc">app</span><span style="color:#e2e8f0">.</span><span style="color:#fbbf24">listen</span><span style="color:#e2e8f0">(</span><span style="color:#86efac">() =&gt;</span> <span style="color:#e2e8f0">{</span></p>
+                                        <p class="pl-4" style="color:#64748b">// Servidor listo</p>
+                                        <p><span style="color:#e2e8f0">});</span></p>
+                                    </div>
+                                    <div class="rounded-lg p-2.5 text-[10px] space-y-1" style="background:rgba(0,0,0,.45);border:1px solid rgba(167,139,250,.15)">
+                                        <p style="color:#22c55e">▶ Servidor iniciado en puerto 3000</p>
+                                        <p style="color:#94a3b8">→ Dr. Ramírez &nbsp;&nbsp; CHECK-IN &nbsp; 08:01 AM</p>
+                                        <p style="color:#94a3b8">→ Prof. Lima &nbsp;&nbsp;&nbsp;&nbsp; CHECK-IN &nbsp; 08:14 AM</p>
+                                        <p style="color:#94a3b8">→ Lic. Torres &nbsp;&nbsp; CHECK-OUT &nbsp;05:02 PM</p>
+                                        <p style="color:#7dd3fc">→ DB sincronizada ✓ &nbsp; uptime: 99.8%</p>
+                                        <p style="color:#64748b">$ <span style="display:inline-block;width:7px;height:12px;background:#a78bfa;vertical-align:middle;animation:glow 1s infinite"></span></p>
+                                    </div>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-l from-[#030712]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                            </div>
+                            <div class="absolute -inset-4 bg-gradient-to-r from-violet-400 to-purple-600 opacity-0 group-hover:opacity-20 blur-2xl -z-10 transition-opacity duration-500 rounded-3xl"></div>
+                        </div>
+                        <div class="w-full lg:w-2/5 lg:pr-4">
+                            <h3 class="text-2xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-violet-400 to-purple-600 bg-clip-text text-transparent">Servidor Control Docentes</h3>
+                            <div class="w-12 h-1 bg-gradient-to-r from-violet-400 to-purple-600 rounded-full mb-6 transition-all duration-500 group-hover:w-20"></div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-6">Sistema backend completo para gestionar control de tiempo y asistencia de docentes en un colegio. Registro automatizado de horarios y eliminacion de registros manuales.</p>
+                            <div class="flex flex-wrap gap-2 md:gap-3 mb-8"><span class="proj-tag">TypeScript</span><span class="proj-tag">Python</span><span class="proj-tag">Backend</span><span class="proj-tag">Sistemas</span></div>
+                            <div class="inline-flex items-center gap-3 text-lg font-medium bg-gradient-to-r from-violet-400 to-purple-600 bg-clip-text text-transparent"><span>Ver en GitHub</span><svg class="w-5 h-5 text-slate-400 group-hover:translate-x-2 group-hover:text-white transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div>
+                        </div>
+                    </div>
+                </a>
+                <div class="mt-20 md:mt-36 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            </div>
+            <!-- Project 3 -->
+            <div class="fade from-bottom">
+                <a href="https://github.com/Joshua-LP/Fraude-Crediticio-Inmobiliario---FINAL" target="_blank" rel="noopener noreferrer" class="group block">
+                    <div class="flex flex-col lg:flex-row gap-8 lg:gap-20 items-center">
+                        <div class="relative w-full lg:w-3/5 group-hover:scale-[1.02] transition-transform duration-500">
+                            <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 group-hover:border-white/20 transition-colors duration-500 shadow-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#022c22,#064e3b)">
+                                <!-- Mockup: ML Dashboard -->
+                                <div class="absolute inset-0 p-4" style="background:linear-gradient(135deg,#011a11,#032a1e)">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-[11px] font-semibold" style="color:#34d399;font-family:'Fira Code',monospace">📊 Fraude Crediticio — ML Pipeline</span>
+                                        <span class="text-[9px] px-2 py-0.5 rounded-full" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);color:#34d399">accuracy: 94.2%</span>
+                                    </div>
+                                    <!-- Jupyter cell -->
+                                    <div class="rounded-lg p-2 mb-2.5" style="background:rgba(0,0,0,.4);border:1px solid rgba(52,211,153,.12);font-family:'Fira Code',monospace;font-size:10px">
+                                        <p style="color:#64748b"># Feature Engineering</p>
+                                        <p><span style="color:#86efac">df</span><span style="color:#e2e8f0">[</span><span style="color:#fbbf24">'fraud_score'</span><span style="color:#e2e8f0">] = </span><span style="color:#7dd3fc">model</span><span style="color:#e2e8f0">.</span><span style="color:#34d399">predict_proba</span><span style="color:#e2e8f0">(X)</span></p>
+                                    </div>
+                                    <!-- Bar chart -->
+                                    <div class="flex items-end gap-2 mb-3" style="height:52px">
+                                        <div class="flex flex-col items-center gap-0.5 flex-1">
+                                            <div class="w-full rounded-t" style="height:85%;background:rgba(52,211,153,.65)"></div>
+                                            <span class="text-[8px] text-slate-500">Normal</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-0.5 flex-1">
+                                            <div class="w-full rounded-t" style="height:38%;background:rgba(251,146,60,.65)"></div>
+                                            <span class="text-[8px] text-slate-500">Fraude</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-0.5 flex-1">
+                                            <div class="w-full rounded-t" style="height:94%;background:rgba(56,189,248,.65)"></div>
+                                            <span class="text-[8px] text-slate-500">Train</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-0.5 flex-1">
+                                            <div class="w-full rounded-t" style="height:78%;background:rgba(167,139,250,.65)"></div>
+                                            <span class="text-[8px] text-slate-500">Test</span>
+                                        </div>
+                                        <div class="flex flex-col items-center gap-0.5 flex-1">
+                                            <div class="w-full rounded-t" style="height:60%;background:rgba(244,114,182,.5)"></div>
+                                            <span class="text-[8px] text-slate-500">Val</span>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <div class="rounded-lg p-1.5 text-center" style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.18)"><p class="text-xs font-bold" style="color:#34d399">94%</p><p class="text-[9px] text-slate-500">Accuracy</p></div>
+                                        <div class="rounded-lg p-1.5 text-center" style="background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.18)"><p class="text-xs font-bold" style="color:#38bdf8">0.91</p><p class="text-[9px] text-slate-500">F1-Score</p></div>
+                                        <div class="rounded-lg p-1.5 text-center" style="background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.18)"><p class="text-xs font-bold" style="color:#a78bfa">0.96</p><p class="text-[9px] text-slate-500">ROC-AUC</p></div>
+                                    </div>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-r from-[#030712]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                            </div>
+                            <div class="absolute -inset-4 bg-gradient-to-r from-emerald-400 to-teal-600 opacity-0 group-hover:opacity-20 blur-2xl -z-10 transition-opacity duration-500 rounded-3xl"></div>
+                        </div>
+                        <div class="w-full lg:w-2/5 lg:pl-4">
+                            <h3 class="text-2xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-emerald-400 to-teal-600 bg-clip-text text-transparent">ML  Fraude Crediticio</h3>
+                            <div class="w-12 h-1 bg-gradient-to-r from-emerald-400 to-teal-600 rounded-full mb-6 transition-all duration-500 group-hover:w-20"></div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-6">Pipeline completo de Machine Learning: EDA, feature engineering, modelos predictivos y evaluacion aplicados a deteccion de fraude hipotecario. Aplicable en bancos, fintech e inmobiliarias.</p>
+                            <div class="flex flex-wrap gap-2 md:gap-3 mb-8"><span class="proj-tag">Python</span><span class="proj-tag">Scikit-learn</span><span class="proj-tag">Pandas</span><span class="proj-tag">ML Pipeline</span></div>
+                            <div class="inline-flex items-center gap-3 text-lg font-medium bg-gradient-to-r from-emerald-400 to-teal-600 bg-clip-text text-transparent"><span>Ver en GitHub</span><svg class="w-5 h-5 text-slate-400 group-hover:translate-x-2 group-hover:text-white transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div>
+                        </div>
+                    </div>
+                </a>
+                <div class="mt-20 md:mt-36 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            </div>
+            <!-- Project 4 -->
+            <div class="fade from-bottom">
+                <a href="https://github.com/Joshua-LP/PacificBeach" target="_blank" rel="noopener noreferrer" class="group block">
+                    <div class="flex flex-col lg:flex-row-reverse gap-8 lg:gap-20 items-center">
+                        <div class="relative w-full lg:w-3/5 group-hover:scale-[1.02] transition-transform duration-500">
+                            <div class="relative aspect-video overflow-hidden rounded-2xl border border-white/10 group-hover:border-white/20 transition-colors duration-500 shadow-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#0c1a3a,#1a3a6a)">
+                                <!-- Mockup: Pacific Beach Website -->
+                                <div class="absolute inset-0 p-3" style="background:linear-gradient(135deg,#08112a,#112248)">
+                                    <!-- Browser bar -->
+                                    <div class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 mb-2.5" style="background:rgba(0,0,0,.4);border:1px solid rgba(251,146,60,.12)">
+                                        <div class="flex gap-1"><div class="w-2 h-2 rounded-full" style="background:#ef4444"></div><div class="w-2 h-2 rounded-full" style="background:#f59e0b"></div><div class="w-2 h-2 rounded-full" style="background:#22c55e"></div></div>
+                                        <div class="flex-1 rounded px-2 py-0.5 text-[9px] text-slate-400" style="background:rgba(255,255,255,.07);font-family:'Fira Code',monospace">pacificbeach.com.pe</div>
+                                    </div>
+                                    <!-- Navbar mockup -->
+                                    <div class="flex items-center justify-between px-2 py-1.5 rounded-lg mb-2" style="background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.12)">
+                                        <span class="text-xs font-bold" style="color:#fb923c">🏖️ Pacific Beach</span>
+                                        <div class="flex gap-2">
+                                            <span class="text-[9px] text-slate-400">Proyectos</span>
+                                            <span class="text-[9px] text-slate-400">Nosotros</span>
+                                            <span class="text-[9px] px-2 py-0.5 rounded" style="background:rgba(251,146,60,.3);color:#fb923c">Contacto</span>
+                                        </div>
+                                    </div>
+                                    <!-- Hero + property cards -->
+                                    <div class="rounded-lg p-2 mb-2" style="background:linear-gradient(135deg,rgba(251,146,60,.1),rgba(37,99,235,.1));border:1px solid rgba(251,146,60,.12)">
+                                        <p class="text-xs font-bold text-white">Tu propiedad frente al mar 🌊</p>
+                                        <p class="text-[10px] text-slate-400">Departamentos en venta · Lima, Peru</p>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <div class="rounded-lg p-1.5" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">
+                                            <div class="w-full h-6 rounded mb-1" style="background:linear-gradient(135deg,rgba(251,146,60,.3),rgba(37,99,235,.2))"></div>
+                                            <p class="text-[9px] text-white font-semibold">Dpto 301</p>
+                                            <p class="text-[9px]" style="color:#fb923c">S/. 250K</p>
+                                        </div>
+                                        <div class="rounded-lg p-1.5" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">
+                                            <div class="w-full h-6 rounded mb-1" style="background:linear-gradient(135deg,rgba(56,189,248,.3),rgba(37,99,235,.2))"></div>
+                                            <p class="text-[9px] text-white font-semibold">Dpto 502</p>
+                                            <p class="text-[9px]" style="color:#fb923c">S/. 320K</p>
+                                        </div>
+                                        <div class="rounded-lg p-1.5" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)">
+                                            <div class="w-full h-6 rounded mb-1" style="background:linear-gradient(135deg,rgba(167,139,250,.3),rgba(37,99,235,.2))"></div>
+                                            <p class="text-[9px] text-white font-semibold">Penthouse</p>
+                                            <p class="text-[9px]" style="color:#fb923c">S/. 580K</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-l from-[#030712]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                            </div>
+                            <div class="absolute -inset-4 bg-gradient-to-r from-orange-400 to-amber-500 opacity-0 group-hover:opacity-20 blur-2xl -z-10 transition-opacity duration-500 rounded-3xl"></div>
+                        </div>
+                        <div class="w-full lg:w-2/5 lg:pr-4">
+                            <h3 class="text-2xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent">Pacific Beach — Inmobiliaria</h3>
+                            <div class="w-12 h-1 bg-gradient-to-r from-orange-400 to-amber-500 rounded-full mb-6 transition-all duration-500 group-hover:w-20"></div>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-6">Sitio web completo para inmobiliaria real con UI moderna, integracion de formularios y sistema de captura de leads. Proyecto de cliente con despliegue productivo.</p>
+                            <div class="flex flex-wrap gap-2 md:gap-3 mb-8"><span class="proj-tag">JavaScript</span><span class="proj-tag">CSS</span><span class="proj-tag">HTML</span><span class="proj-tag">UI/UX</span></div>
+                            <div class="inline-flex items-center gap-3 text-lg font-medium bg-gradient-to-r from-orange-400 to-amber-500 bg-clip-text text-transparent"><span>Ver en GitHub</span><svg class="w-5 h-5 text-slate-400 group-hover:translate-x-2 group-hover:text-white transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-16 md:py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-12 md:mb-16">
+            <span class="sec-num fade from-bottom">04 &#8212; EXPERIENCE</span>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 fade from-left">Mi <span class="gradient-text">Experiencia</span></h2>
+            <div class="section-line fade from-bottom" style="transition-delay:.2s"></div>
+        </div>
+        <div class="space-y-12">
+            <!-- USIL -->
+            <div class="glass rounded-2xl p-6 md:p-8 fade from-bottom bc" style="transition-delay:.1s">
+                <div class="flex flex-col md:flex-row md:items-start gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl icon-sky flex items-center justify-center flex-shrink-0"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+                    <div class="flex-1">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-1">
+                            <h3 class="text-xl md:text-2xl font-bold text-white">Trainee Tech — Automatizacion &amp; People Analytics</h3>
+                            <span class="px-3 py-1 bg-sky-500/10 border border-sky-500/20 rounded-full text-xs font-bold text-sky-400 uppercase tracking-wider self-start sm:self-auto whitespace-nowrap">Actual</span>
+                        </div>
+                        <p class="text-sky-400 font-semibold text-lg">Universidad San Ignacio de Loyola (USIL)</p>
+                        <p class="text-slate-500 text-sm font-mono mt-1">Gerencia de Talento y Cultura · Actualidad</p>
+                    </div>
+                </div>
+                <p class="text-slate-400 leading-relaxed mb-4">Implementacion de soluciones tecnologicas para optimizar procesos internos dentro del programa Trainee Tech.</p>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&#9658;</span> Automatizacion de procesos organizacionales y flujos operativos</li>
+                    <li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&#9658;</span> People Analytics: analisis de datos de talento humano</li>
+                    <li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&#9658;</span> Reduccion de tareas manuales y mejora en gestion de informacion</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 mt-5"><span class="tag-sm">Python</span><span class="tag-sm">Automatizacion</span><span class="tag-sm">People Analytics</span><span class="tag-sm">Data Analysis</span></div>
+            </div>
+            <!-- Pacific Beach -->
+            <div class="glass rounded-2xl p-6 md:p-8 fade from-bottom bc" style="transition-delay:.15s">
+                <div class="flex flex-col md:flex-row md:items-start gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl icon-orange flex items-center justify-center flex-shrink-0"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+                    <div class="flex-1">
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Desarrollador Web &amp; Sistemas</h3>
+                        <p class="text-orange-400 font-semibold text-lg">Inmobiliaria Pacific Beach</p>
+                        <p class="text-slate-500 text-sm font-mono mt-1">Desarrollo de soluciones productivas</p>
+                    </div>
+                </div>
+                <div class="border border-white/5 rounded-xl p-5 mb-4 bg-white/[0.02]">
+                    <h4 class="text-white font-bold text-base mb-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400 inline-block"></span>Sistema de distribucion automatica de leads</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-3">Captura de prospectos, distribucion automatica por vendedor, integracion con Google Sheets y WhatsApp.</p>
+                    <div class="flex flex-wrap gap-2"><span class="tag-sm">JavaScript</span><span class="tag-sm">Node.js</span><span class="tag-sm">Google Sheets API</span><span class="tag-sm">WhatsApp API</span></div>
+                </div>
+                <div class="border border-white/5 rounded-xl p-5 mb-4 bg-white/[0.02]">
+                    <h4 class="text-white font-bold text-base mb-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>Bot vendedor — Negocio Gastronomico (Argentina)</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Atencion automatica, recepcion de pedidos, gestion de menu y derivacion para cierre de ventas. Atencion 24/7 con reduccion de carga operativa.</p>
+                </div>
+                <div class="border border-white/5 rounded-xl p-5 bg-white/[0.02]">
+                    <h4 class="text-white font-bold text-base mb-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-violet-400 inline-block"></span>Bot vendedor — Botica/Farmacia (Peru)</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Atencion automatica con recomendacion de productos, gestion de pedidos y automatizacion del proceso de venta.</p>
+                </div>
+            </div>
+            <!-- Colegio Lisoft -->
+            <div class="glass rounded-2xl p-6 md:p-8 fade from-bottom bc" style="transition-delay:.2s">
+                <div class="flex flex-col md:flex-row md:items-start gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl icon-violet flex items-center justify-center flex-shrink-0"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                    <div class="flex-1">
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-1">Desarrollador — Servidor de Control de Tiempo</h3>
+                        <p class="text-violet-400 font-semibold text-lg">Colegio Lisoft</p>
+                        <p class="text-slate-500 text-sm font-mono mt-1">TypeScript + Python · Sistema productivo</p>
+                    </div>
+                </div>
+                <ul class="space-y-2 text-slate-400 text-sm mb-5">
+                    <li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">&#9658;</span> Servidor central de registro de asistencia y horarios docentes</li>
+                    <li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">&#9658;</span> Registro automatizado con almacenamiento persistente</li>
+                    <li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">&#9658;</span> Eliminacion de registros manuales y optimizacion administrativa</li>
+                </ul>
+                <div class="flex flex-wrap gap-2"><span class="tag-sm">TypeScript</span><span class="tag-sm">Python</span><span class="tag-sm">Backend</span><span class="tag-sm">Base de datos</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-16 md:py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-12 md:mb-16">
+            <span class="sec-num fade from-bottom">05 &#8212; SERVICES</span>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 fade from-left">Mis <span class="gradient-text">Servicios</span></h2>
+            <div class="section-line fade from-bottom" style="transition-delay:.2s"></div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+            <div class="svc-card svc-orange fade from-bottom" style="transition-delay:.1s">
+                <div class="w-14 h-14 rounded-2xl icon-orange flex items-center justify-center mb-6"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-3 relative z-10">Automatizacion Empresarial</h3>
+                <p class="text-slate-400 leading-relaxed relative z-10">Bots comerciales, distribucion automatica de leads, integracion con WhatsApp y Google Sheets. Sistemas que trabajan 24/7 reduciendo carga operativa y aumentando conversion.</p>
+            </div>
+            <div class="svc-card svc-violet fade from-bottom" style="transition-delay:.15s">
+                <div class="w-14 h-14 rounded-2xl icon-violet flex items-center justify-center mb-6"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-3 relative z-10">Soluciones de IA &amp; ML</h3>
+                <p class="text-slate-400 leading-relaxed relative z-10">Modelos predictivos, deteccion de fraude y pipelines de machine learning aplicados a problemas reales de negocio en fintech, retail e inmobiliaria.</p>
+            </div>
+            <div class="svc-card svc-sky fade from-bottom" style="transition-delay:.2s">
+                <div class="w-14 h-14 rounded-2xl icon-sky flex items-center justify-center mb-6"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-3 relative z-10">Desarrollo Web Full Stack</h3>
+                <p class="text-slate-400 leading-relaxed relative z-10">Aplicaciones web modernas con TypeScript, Node.js y frontend responsivo. Desde el diseno hasta el despliegue, con foco en sistemas reales de gestion.</p>
+            </div>
+            <div class="svc-card svc-emerald fade from-bottom" style="transition-delay:.25s">
+                <div class="w-14 h-14 rounded-2xl icon-emerald flex items-center justify-center mb-6"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg></div>
+                <h3 class="text-xl md:text-2xl font-bold text-white mb-3 relative z-10">Analisis de Datos &amp; Cloud</h3>
+                <p class="text-slate-400 leading-relaxed relative z-10">People Analytics, visualizacion de datos complejos, arquitectura AWS y pipelines escalables. Insights para decisiones de negocio.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="relative border-t border-white/5 py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between gap-10 mb-8">
+            <div>
+                <div class="text-2xl font-bold mb-3">Joshua <span class="text-sky-500">Lopez</span></div>
+                <p class="text-slate-400 text-sm max-w-xs leading-relaxed mb-4">AI Automation Engineer · Machine Learning · Sistemas Empresariales · Peru &#127477;&#127466;</p>
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/Joshua-LP" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+                    <a href="https://www.linkedin.com/in/joshua-lp" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-10">
+                <div>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Navegacion</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#hero"       class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Inicio</a></li>
+                        <li><a href="#about"      class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Acerca de</a></li>
+                        <li><a href="#projects"   class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Proyectos</a></li>
+                        <li><a href="#experience" class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Experiencia</a></li>
+                        <li><a href="#services"   class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Servicios</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Proyectos</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="https://github.com/Joshua-LP/Bot---Reparticion-de-leads-a-Vendedores" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Bot de Leads</a></li>
+                        <li><a href="https://github.com/Joshua-LP/Servidor-lima-international-school-of-tomorrow" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Servidor Docentes</a></li>
+                        <li><a href="https://github.com/Joshua-LP/Fraude-Crediticio-Inmobiliario---FINAL" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-colors text-sm">ML Fraude Crediticio</a></li>
+                        <li><a href="https://github.com/Joshua-LP/PacificBeach" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-400 transition-colors text-sm">Pacific Beach</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-slate-500 text-sm">&#169; 2026 Joshua Lopez. Todos los derechos reservados.</p>
+            <p class="text-slate-500 text-sm">Hecho con &#128153; en Peru &#127477;&#127466;</p>
+            <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="group text-slate-400 hover:text-sky-400 transition-colors text-sm flex items-center gap-2">Volver arriba<svg class="w-4 h-4 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg></button>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const navBg = document.getElementById("nav-bg");
+    window.addEventListener("scroll",()=>{navBg.style.opacity=window.scrollY>10?"1":"0";},{passive:true});
+    const mobileMenu=document.getElementById("mobile-menu");
+    document.getElementById("menu-btn").addEventListener("click",()=>{mobileMenu.style.opacity="1";mobileMenu.style.pointerEvents="auto";});
+    document.getElementById("menu-close").addEventListener("click",closeMenu);
+    document.querySelectorAll(".m-link").forEach(l=>l.addEventListener("click",closeMenu));
+    function closeMenu(){mobileMenu.style.opacity="0";mobileMenu.style.pointerEvents="none";}
+    (function(){const wrap=document.querySelector(".type-wrap");const slider=document.getElementById("type-slider");if(!wrap||!slider)return;let current=0;const count=slider.children.length;setInterval(()=>{current=(current+1)%count;slider.style.transform="translateY(-"+(current*wrap.offsetHeight)+"px)";},2800);})();
+    const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target);}});},{threshold:0.12,rootMargin:"0px 0px -40px 0px"});
+    document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+    setTimeout(()=>{document.querySelectorAll("#hero .fade").forEach(el=>el.classList.add("show"));},80);
+</script>
+<div id="cursor-dot" style="position:fixed;top:0;left:0;width:10px;height:10px;background:#fff;border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform 0.05s linear;will-change:transform;"></div>
+<div id="cursor-ring" style="position:fixed;top:0;left:0;width:40px;height:40px;border-radius:50%;pointer-events:none;z-index:9998;border:1px solid rgba(56,189,248,0.6);box-shadow:0 0 12px rgba(56,189,248,0.3),inset 0 0 12px rgba(56,189,248,0.05);will-change:transform;"></div>
+<script>
+    (function(){var dot=document.getElementById("cursor-dot");var ring=document.getElementById("cursor-ring");var mx=0,my=0,rx=0,ry=0;document.addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;dot.style.transform="translate("+(mx-5)+"px,"+(my-5)+"px)";},{passive:true});(function loop(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.transform="translate("+(rx-20)+"px,"+(ry-20)+"px)";requestAnimationFrame(loop);})();})();
+</script>
+<script>
+    /* === SCROLL PROGRESS BAR === */
+    (function(){var p=document.getElementById('scroll-progress');if(!p)return;function upd(){var h=document.documentElement;p.style.width=((window.scrollY/(h.scrollHeight-h.clientHeight))*100)+'%';}window.addEventListener('scroll',upd,{passive:true});upd();})();
+    /* === SIDE NAV DOTS === */
+    (function(){var dots=document.querySelectorAll('.side-dot');if(!dots.length)return;var ids=['hero','about','skills','projects','experience','services'];var els=ids.map(function(id){return document.getElementById(id);});function upd(){var y=window.scrollY+window.innerHeight*0.35;var active=0;els.forEach(function(el,i){if(el&&el.offsetTop<=y)active=i;});dots.forEach(function(d,i){d.classList.toggle('active',i===active);});}window.addEventListener('scroll',upd,{passive:true});upd();})();
+    /* === ANIMATED COUNTERS === */
+    (function(){var nums=document.querySelectorAll('.stat-num[data-target]');if(!nums.length)return;function anim(el){var target=parseInt(el.dataset.target);var suffix=el.dataset.suffix||'';var start=0;var step=target/88;var t=setInterval(function(){start+=step;if(start>=target){el.textContent=target+suffix;clearInterval(t);}else{el.textContent=Math.floor(start)+suffix;}},16);}var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){anim(e.target);obs.unobserve(e.target);}});},{threshold:0.5});nums.forEach(function(el){obs.observe(el);});})();
+</script>
+</body>
+</html>
