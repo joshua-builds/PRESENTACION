@@ -34,7 +34,7 @@ Soy **AI Automation Engineer** con experiencia real en sistemas empresariales, b
 
 ## 📂 Proyectos Destacados
 
-### 🤖 [Bot de Distribución de Leads](https://github.com/Joshua-LP/Bot---Reparticion-de-leads-a-Vendedores)
+### 🤖 [Bot de Distribución de Leads](https://github.com/joshua-builds/Bot-Reparticion-de-leads)
 Sistema que captura prospectos desde formularios web y los asigna automáticamente a vendedores.  
 Integración con **Google Sheets** y **WhatsApp** para contacto inmediato.  
 `JavaScript` `Node.js` `Google Sheets API` `WhatsApp`
@@ -48,13 +48,13 @@ Registro automatizado de horarios · Eliminación de registros manuales.
 
 ---
 
-### 🔍 [ML — Fraude Crediticio Inmobiliario](https://github.com/Joshua-LP/Fraude-Crediticio-Inmobiliario---FINAL)
+### 🔍 [ML — Fraude Crediticio Inmobiliario](https://github.com/joshua-builds/Servidor-lima-international-school-of-tomorrow)
 Pipeline completo de Machine Learning: EDA, feature engineering, modelos predictivos y evaluación aplicados a detección de fraude hipotecario.  
 `Python` `Scikit-learn` `Pandas` `ML Pipeline`
 
 ---
 
-### 🏖️ [Pacific Beach — Inmobiliaria](https://github.com/Joshua-LP/PacificBeach)
+### 🏖️ [Pacific Beach — Inmobiliaria](https://github.com/joshua-builds/Pacific-Beach)
 Sitio web completo para inmobiliaria real con UI moderna, integración de formularios y sistema de captura de leads.  
 `JavaScript` `CSS` `HTML` `UI/UX`
 
@@ -74,8 +74,8 @@ Sitio web completo para inmobiliaria real con UI moderna, integración de formul
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-Joshua--LP-181717?style=for-the-badge&logo=github)](https://github.com/Joshua-LP)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Joshua%20Lopez-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/joshua-lp)
+[![GitHub](https://github.com/joshua-builds)
+[![LinkedIn](www.linkedin.com/in/joshua-l-3280a41bb)
 
 </div>
 
